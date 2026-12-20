@@ -13,7 +13,7 @@ class HomeViewController: UIViewController {
     private let spinner = UIActivityIndicatorView()
     internal let viewModel = HomeViewModel()
     internal var cellDataSource = [MovieTableCellViewModel]()
-
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         

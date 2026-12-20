@@ -8,19 +8,24 @@
 import Foundation
 
 final class APICaller {
+    
+    enum NetworkError: Error {
+        case urlError
+        case parseError
+    }
+    
     static func request<T: Codable> (endpoint: String,
                                      type: T.Type,
                                      urlSessionDelegate: URLSessionDelegate,
                                      completion: @escaping (Result<T, NetworkError>) -> Void)
     {
-        guard let url = URL(string: NetworkConstants.shared.baseUrl + endpoint) else {
+        guard let url = URL(string: "base" + endpoint) else {
             completion(.failure(.urlError))
             return
         }
         
         var request = URLRequest(url: url)
         request.httpMethod = "GET"
-        request.addValue("Bearer \(NetworkConstants.shared.apiKey)", forHTTPHeaderField: "Authorization")
         
         URLSession(configuration: .default,
                    delegate: urlSessionDelegate,
